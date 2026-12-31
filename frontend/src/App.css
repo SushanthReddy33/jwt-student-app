@@ -246,3 +246,32 @@ td:first-child { min-width: 150px; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
     .modal-backdrop, .luxury-modal { animation: none; }
 }
+
+
+/* Signed-in profile identity */
+.profile-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+.profile-picture {
+    width: 39px;
+    height: 39px;
+    display: block;
+    object-fit: cover;
+    object-position: center 28%;
+    border: 2px solid #b99a61;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #b99a611c;
+}
+.profile-name {
+    color: #263c32;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+@media (max-width: 520px) {
+    .profile-area { gap: 8px; }
+    .profile-picture { width: 34px; height: 34px; }
+    .profile-name { display: none; }
+}
