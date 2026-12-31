@@ -128,10 +128,25 @@ app.post("/api/students", verifyToken, (req, res) => {
         });
     }
  
+    // Prevent duplicate students (same name and course, ignoring case/spaces)
+    const normalizedName = name.trim().toLowerCase();
+    const normalizedCourse = course.trim().toLowerCase();
+
+    const duplicateStudent = students.find(student =>
+        student.name.trim().toLowerCase() === normalizedName &&
+        student.course.trim().toLowerCase() === normalizedCourse
+    );
+
+    if (duplicateStudent) {
+        return res.status(409).json({
+            message: "Student already exists"
+        });
+    }
+
     const newStudent = {
         id: Date.now(),
-        name,
-        course
+        name: name.trim(),
+        course: course.trim()
     };
  
     students.push(newStudent);
