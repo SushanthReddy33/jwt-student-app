@@ -95,9 +95,16 @@ function App() {
 
         } catch (error) {
 
-            setMessage(
-                error.response?.data?.message || "Unable to add student"
-            );
+            const errorMessage =
+                error.response?.data?.message || "Unable to add student";
+
+            if (error.response?.status === 409) {
+                window.alert("Student already exists");
+            } else {
+                window.alert(errorMessage);
+            }
+
+            setMessage(errorMessage);
 
         }
     };
