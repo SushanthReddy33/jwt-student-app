@@ -7,11 +7,21 @@ require("dotenv").config();
 const app = express();
  
 app.use(cors({
-    origin: [
-        "https://jwt-student-app-one.vercel.app",
-        "https://jwt-student-4obypnykn-nika-f1ee.vercel.app"
-    ]
+    origin: function (origin, callback) {
+        if (
+            !origin ||
+            origin === "https://jwt-student-app-one.vercel.app" ||
+            origin.endsWith(".vercel.app")
+        ) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json());
  
 // Demo user store. In a real application, use a database.
