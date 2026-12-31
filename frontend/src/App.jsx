@@ -103,7 +103,7 @@ function App() {
                 </a>
                 <div className="topbar-right">
                     <span className="secure-label"><span className="status-dot" /> SECURE ACCESS</span>
-                    {token && <button className="button button-quiet button-small" onClick={logout}>Sign out <span aria-hidden="true">↗</span></button>}
+                    {token && <div className="profile-area"><img className="profile-picture" src="/375473.jpeg" alt="Luffy profile" /><span className="profile-name">Admin</span><button className="button button-quiet button-small" onClick={logout}>Sign out <span aria-hidden="true">↗</span></button></div>}
                 </div>
             </header>
 
