@@ -14,6 +14,7 @@ function App() {
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("success");
     const [loading, setLoading] = useState(false);
+    const [duplicateOpen, setDuplicateOpen] = useState(false);
 
     const showMessage = (text, type = "success") => {
         setMessage(text);
@@ -61,11 +62,10 @@ function App() {
         } catch (error) {
             const errorMessage = error.response?.data?.message || "Unable to add student.";
             if (error.response?.status === 409) {
-                window.alert("Student already exists");
+                setDuplicateOpen(true);
             } else {
-                window.alert(errorMessage);
+                showMessage(errorMessage, "error");
             }
-            showMessage(errorMessage, "error");
         }
     };
 
@@ -183,6 +183,22 @@ function App() {
                         </section>
                     </div>
                 </section>
+            )}
+
+            {duplicateOpen && (
+                <div className="modal-backdrop" onMouseDown={e => {
+                    if (e.target === e.currentTarget) setDuplicateOpen(false);
+                }}>
+                    <section className="luxury-modal" role="alertdialog" aria-modal="true" aria-labelledby="duplicate-title" aria-describedby="duplicate-description">
+                        <button className="modal-close" type="button" onClick={() => setDuplicateOpen(false)} aria-label="Close notification">×</button>
+                        <div className="modal-emblem" aria-hidden="true"><span>!</span></div>
+                        <div className="modal-kicker">RECORD ALREADY ON FILE</div>
+                        <h2 id="duplicate-title">A familiar<br /><em>entry exists.</em></h2>
+                        <p id="duplicate-description">This student is already part of your directory. To keep your records accurate, a duplicate entry has not been added.</p>
+                        <div className="modal-rule"><span /></div>
+                        <button className="modal-action" type="button" onClick={() => setDuplicateOpen(false)}>Understood <span aria-hidden="true">→</span></button>
+                    </section>
+                </div>
             )}
 
             <footer className="footer"><span>© {new Date().getFullYear()} AURELIA STUDENT PORTAL</span><span>DESIGNED FOR BETTER MANAGEMENT <b>✳</b></span></footer>
